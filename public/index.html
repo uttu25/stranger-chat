@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrangerChat — Filter by Gender & Country</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Stranger<span>Chat</span></div>
+      <div class="status-pills">
+        <span id="locationBadge" class="pill">Detecting location...</span>
+        <span id="onlineBadge" class="pill online">0 online</span>
+      </div>
+    </header>
+
+    <!-- Setup / Filter Screen -->
+    <main id="setupView" class="card">
+      <h1>Talk to a stranger</h1>
+      <p class="subtitle">
+        Your country is automatically detected. Choose your gender and who you want to meet.
+      </p>
+
+      <div class="field">
+        <label>I am</label>
+        <div class="toggle-group" id="myGenderGroup">
+          <button type="button" class="toggle-btn active" data-value="male">Male</button>
+          <button type="button" class="toggle-btn" data-value="female">Female</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Looking for</label>
+        <div class="toggle-group" id="lookingForGroup">
+          <button type="button" class="toggle-btn active" data-value="any">Anyone</button>
+          <button type="button" class="toggle-btn" data-value="male">Male</button>
+          <button type="button" class="toggle-btn" data-value="female">Female</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="targetCountry">Country to talk to</label>
+        <select id="targetCountry">
+          <option value="ANY">Any Country (Global)</option>
+          <option value="IN">India (IN)</option>
+          <option value="US">United States (US)</option>
+          <option value="GB">United Kingdom (GB)</option>
+          <option value="CA">Canada (CA)</option>
+          <option value="AU">Australia (AU)</option>
+          <option value="DE">Germany (DE)</option>
+          <option value="FR">France (FR)</option>
+          <option value="JP">Japan (JP)</option>
+          <option value="BR">Brazil (BR)</option>
+          <option value="PH">Philippines (PH)</option>
+          <option value="ID">Indonesia (ID)</option>
+          <option value="AE">United Arab Emirates (AE)</option>
+        </select>
+      </div>
+
+      <button id="startBtn" class="primary-btn" disabled>Detecting your location...</button>
+    </main>
+
+    <!-- Chat Screen -->
+    <main id="chatView" class="chat-container hidden">
+      <div class="chat-header">
+        <div id="matchInfo">Searching for a match...</div>
+        <div class="chat-actions">
+          <button id="nextBtn" class="secondary-btn">Next</button>
+          <button id="stopBtn" class="danger-btn">Filters</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+      <div id="typingIndicator" class="typing hidden">Stranger is typing...</div>
+
+      <form id="chatForm" class="chat-input-bar">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Type a message..."
+          autocomplete="off"
+          disabled
+        />
+        <button id="sendBtn" type="submit" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
